@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Tracker</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; color: #222; }
+    h1 { margin-bottom: 16px; }
+    form { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 24px; }
+    label { display: flex; flex-direction: column; font-size: 14px; gap: 4px; }
+    input, select { padding: 8px; font-size: 14px; border: 1px solid #bbb; border-radius: 4px; }
+    input { width: 200px; }
+    button { padding: 8px 14px; font-size: 14px; background: #2c6bed; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #1f56c4; }
+    .error { color: #c0392b; font-size: 14px; margin-top: -16px; margin-bottom: 16px; min-height: 1.2em; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 8px; gap: 12px; }
+    .job-main { display: flex; flex-direction: column; gap: 2px; }
+    .company { font-weight: bold; }
+    .role { color: #555; font-size: 14px; }
+    .status-select { font-size: 13px; padding: 6px 8px; border-radius: 4px; background: #eef2f7; color: #333; border: 1px solid #ccc; }
+    .empty { color: #777; font-size: 14px; padding: 16px 0; border: none; }
+  </style>
+</head>
+<body>
+  <h1>Job Tracker</h1>
+  <form id="job-form" novalidate>
+    <label>
+      Company
+      <input id="company" type="text" autocomplete="off">
+    </label>
+    <label>
+      Role
+      <input id="role" type="text" autocomplete="off">
+    </label>
+    <label>
+      Status
+      <select id="status">
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Offer">Offer</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </label>
+    <button type="submit">Add job</button>
+  </form>
+  <p id="error" class="error"></p>
+  <ul id="job-list"></ul>
+
+  <script>
+    var STORAGE_KEY = 'jobs';
+    var STATUSES = ['Applied', 'Interview', 'Offer', 'Rejected'];
+    var jobs = [];
+
+    var form = document.getElementById('job-form');
+    var companyInput = document.getElementById('company');
+    var roleInput = document.getElementById('role');
+    var statusInput = document.getElementById('status');
+    var errorEl = document.getElementById('error');
+    var listEl = document.getElementById('job-list');
+
+    function loadJobs() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        var parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveJobs() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs));
+    }
+
+    function render() {
+      var sorted = jobs.slice().sort(function (a, b) {
+        return b.addedAt - a.addedAt;
+      });
+
+      listEl.innerHTML = '';
+
+      if (sorted.length === 0) {
+        var empty = document.createElement('li');
+        empty.className = 'empty';
+        empty.textContent = 'No jobs yet.';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      sorted.forEach(function (job) {
+        var li = document.createElement('li');
+
+        var main = document.createElement('div');
+        main.className = 'job-main';
+
+        var company = document.createElement('span');
+        company.className = 'company';
+        company.textContent = job.company;
+
+        var role = document.createElement('span');
+        role.className = 'role';
+        role.textContent = job.role;
+
+        main.appendChild(company);
+        main.appendChild(role);
+
+        var statusSelect = document.createElement('select');
+        statusSelect.className = 'status-select';
+        statusSelect.setAttribute('data-id', job.id);
+        STATUSES.forEach(function (s) {
+          var option = document.createElement('option');
+          option.value = s;
+          option.textContent = s;
+          if (s === job.status) {
+            option.selected = true;
+          }
+          statusSelect.appendChild(option);
+        });
+        statusSelect.addEventListener('change', function () {
+          var id = statusSelect.getAttribute('data-id');
+          for (var i = 0; i < jobs.length; i++) {
+            if (jobs[i].id === id) {
+              jobs[i].status = statusSelect.value;
+              saveJobs();
+              return;
+            }
+          }
+        });
+
+        li.appendChild(main);
+        li.appendChild(statusSelect);
+        listEl.appendChild(li);
+      });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var company = companyInput.value.trim();
+      var role = roleInput.value.trim();
+      var status = statusInput.value;
+
+      if (!company || !role) {
+        errorEl.textContent = 'Company and role are required.';
+        return;
+      }
+
+      errorEl.textContent = '';
+
+      var job = {
+        id: String(Date.now()) + '-' + Math.random().toString(16).slice(2),
+        company: company,
+        role: role,
+        status: status,
+        addedAt: Date.now()
+      };
+
+      jobs.push(job);
+      saveJobs();
+      form.reset();
+      statusInput.value = 'Applied';
+      companyInput.focus();
+      render();
+    });
+
+    jobs = loadJobs();
+    render();
+  </script>
+</body>
+</html>

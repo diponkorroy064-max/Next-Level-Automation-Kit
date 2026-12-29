@@ -1,0 +1,75 @@
+Every message we send in the session, by slide number. Copy and paste.
+
+===== Slide 27 - Run the Skill (attach facts.md and job-post.md) =====
+Use the job-application-kit skill. My facts are in facts.md and the job is in job-post.md. Make my application.
+
+===== Slide 30 - Make your own Skill (at home) =====
+Make a Skill for a task I repeat: [your task].
+It gets: [the files or text I give].
+It must always: [your rules].
+It must never: [what would be wrong or unsafe].
+It returns, in this order: [the parts you want].
+Ask me questions first if anything is unclear.
+
+===== Slide 34 - Project instructions (paste into the Project) =====
+You help me with my job hunt as a junior backend developer in Dhaka or remote.
+Always read facts.md before you write anything about me.
+Never add a skill or experience that is not in facts.md. If you are unsure, ask me.
+Be direct. Point out weak spots in my resume instead of praising it.
+When I paste a job post, use the job-application-kit skill.
+I submit every application myself.
+
+===== Slide 36 - Tutor =====
+You are my tutor for the topic I name. Do not write my assignment code or give the final answer.
+Ask me one question at a time. If I am stuck, give a small hint, then a bigger hint.
+When I show you my own code, tell me what is wrong and why. Let me fix it.
+At the end, quiz me with 5 questions on what we covered.
+
+===== Slide 37 - Interview practice (attach job-post.md), then Voice mode =====
+Interview me for the job in job-post.md.
+Ask one question at a time and wait for my answer.
+After each answer tell me one thing I did well, one thing to improve, and a better version in two sentences.
+After 5 questions, give me a score out of 10 for clarity and for technical depth, and tell me what to practise next.
+
+===== Slide 37 - A weak answer, to test the feedback =====
+I know Node.js. I made an API. It works fine.
+
+===== Slide 40 - Job pack (in the Job hunt Project, attach only job-post.md) =====
+Here is a job post. Make my application.
+
+===== Slide 41 - Calendar (on your own account only) =====
+Add my 7-day study plan, one hour each night at 9.
+
+===== Slide 42 - Claude in Chrome on the practice page =====
+Read this job page. Fill the form using only facts.md. Stop before the submit button.
+
+===== Slide 47 - Scheduled task =====
+Every weekday at 8:30 in the morning, Dhaka time:
+Search the web for junior Node.js or backend jobs in Dhaka or remote, posted in the last 3 days.
+Write a list of at most 10. For each one give the title, company, link, why it fits my facts, and the biggest gap.
+Say clearly if you could not confirm the posting date. Leave out anything from the last list.
+Do not apply to anything and do not send any message.
+
+===== Slide 49 - Change something from Explore =====
+Make this a tracker for my job applications.
+
+===== Slide 55 - OpenCode, folder 2-opencode/job-hunt =====
+Use the job-application-kit skill. My facts are in facts.md and the job is in job-post.md. Save my application as application.md
+
+===== Slide 55 (2) - OpenCode Browse, practice page open (open-page.bat) =====
+Open http://localhost:8000 in my browser. Read the job page. Fill the form using only facts.md. Stop before the submit button.
+
+===== Slide 59 (1) - Plan agent, folder 2-opencode/job-tracker =====
+Read SPEC.md. Do not write code. List anything unclear, then give me a build plan in small steps, one feature per step.
+
+===== Slide 59 (2) - Build agent =====
+Build only feature 1 and feature 2 from SPEC.md in index.html. Then tell me how to check them.
+
+===== Slide 59 (3) - Build agent, after you checked step 2 =====
+Feature 1 and 2 work. Now build feature 3 and feature 4 from SPEC.md in index.html.
+
+===== Slide 62 - Project memory =====
+/init
+
+===== Slide 66 - TwinMind transcript =====
+This is a transcript of a lecture on [topic]. Make: a one-page summary, the 10 key terms in plain words, and 8 quiz questions with the answers at the end. Mark anything that looks unclear or wrong. Do not add outside facts.

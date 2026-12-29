@@ -1,0 +1,7 @@
+Paste the next line in Command Prompt. Change the folder path to yours first.
+
+schtasks /Create /TN "Study report" /SC WEEKLY /D FRI /ST 21:00 /TR "C:\next-level-automation-kit\2-opencode\study-report\run-report.bat"
+
+To remove it later:
+
+schtasks /Delete /TN "Study report"
